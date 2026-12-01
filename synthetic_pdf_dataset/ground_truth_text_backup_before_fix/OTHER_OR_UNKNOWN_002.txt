@@ -1,0 +1,10 @@
+PROPERTY VALUATION REPORT
+
+Report reference: SYN-VAL-000038
+Property inspected: Flat 437, Test Garden Homes, Test Colony, Gurugram, Delhi
+Property ID: TEST-PROP-00038
+Prepared for: Dev Khanna
+Illustrative estimated market value: INR 5,523,060
+Method: fictional comparable-property estimate.
+This is not a title document or proof of ownership.
+Synthetic test document. Not issued by an authority, utility provider, property owner, or legal professional.

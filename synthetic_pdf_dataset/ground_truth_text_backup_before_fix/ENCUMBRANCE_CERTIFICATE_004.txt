@@ -1,0 +1,9 @@
+ENCUMBRANCE SEARCH CERTIFICATE
+
+Application by - Reyansh Malhotra
+Premises searched - Flat 710, Illustration Vihar, Demo Park, Faridabad, Delhi
+Property ID - TEST-PROP-00028
+Search number - SYN-EC-000028
+Period examined - 01/01/2019 to 31/12/2023
+Result shown in test fixture: sample search returned no listed entries.
+This fictional search report does not establish the actual legal status of any property and is not an official certificate.

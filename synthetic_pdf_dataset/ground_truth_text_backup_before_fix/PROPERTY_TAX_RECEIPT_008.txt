@@ -1,0 +1,13 @@
+PROPERTY TAX RECEIPT
+
+Owner / taxpayer: Mira Arora
+Assessment reference: ASM-00020
+Location of property: Flat 896, Test Garden Homes, Sample Extension, New Delhi, Delhi
+Property ID: TEST-PROP-00020
+Tax remitted: Rs. 38,163
+Additional charges: Rs. 0
+Total received: INR 38,163
+Period of assessment: 2026-27
+Payment reference: SYN-TAX-000020
+Payment record: specimen only
+This is a fictional receipt created for software testing. It is not proof of payment or ownership.

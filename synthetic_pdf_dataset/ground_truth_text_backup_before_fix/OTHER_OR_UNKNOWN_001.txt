@@ -1,0 +1,10 @@
+WATER SERVICE BILL
+
+Statement reference: SYN-UTIL-000037
+Customer name: Ishan Rao
+Service address: Flat 1635, Mock Orchid Residency, Test Colony, Noida, Uttar Pradesh
+Account reference: ACC-00037
+Billing period: January 2026
+Amount due: INR 9,164
+Document purpose: utility billing information.
+Synthetic test document. Not issued by an authority, utility provider, property owner, or legal professional.

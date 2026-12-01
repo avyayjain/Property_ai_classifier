@@ -1,0 +1,10 @@
+RESIDENTIAL SALE DEED - TEST COPY
+
+Transferor: Aarav Iyer
+Transferee: Dev Mehta
+Property location: Flat 1343, Demo Apartments, Sample Extension, Gurugram, Delhi
+Property ID: TEST-PROP-00007
+Agreed purchase price: Rs. 5,541,115
+Instrument reference: SYN-DOC-000007
+Execution date: 05 March 2026
+Specimen statement: this fictional document is for software testing only. It does not record an actual property transaction.

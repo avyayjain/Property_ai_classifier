@@ -1,0 +1,18 @@
+SYNTHETIC DOCUMENT SERIES
+
+PROPERTY TAX RECEIPT
+
+Taxpayer name: Neil Bansal
+Assessment ID: ASM-00024
+Property address: Flat 1503, Test Garden Homes, Test Colony, Gurugram, Haryana
+Property identifier: TEST-PROP-00024
+Property tax collected: Rs. 8,546
+Late payment charge: Rs. 0
+Total amount paid: INR 8,546
+Financial year: 2024-25
+Official receipt reference: SYN-TAX-000024
+Payment status: PAID (fictional test value)
+This is a fictional receipt created for software testing. It is not proof of payment or ownership.
+
+SYNTHETIC TEST DOCUMENT — NOT OFFICIAL
+No legal effect. Invented names, references, addresses, dates and amounts.

@@ -1,0 +1,10 @@
+SALE AND TRANSFER DEED
+
+Transferor: Ananya Sethi
+Transferee: Vivaan Sethi
+Property location: Flat 1183, Fictional Heights, Sector 25, New Delhi, Haryana
+Property ID: TEST-PROP-00004
+Agreed purchase price: Rs. 9,151,344
+Instrument reference: SYN-DOC-000004
+Execution date: 21 January 2025
+Specimen statement: this fictional document is for software testing only. It does not record an actual property transaction.

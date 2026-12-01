@@ -1,0 +1,19 @@
+LARKSPUR COURT RESIDENTS' ASSOCIATION
+NOTICE OF PLANNED MAINTENANCE
+Notice Reference: TEST-NOTICE-2026-001
+Notice Date: 6 October 2026
+Property ID: TEST-PROP-204
+Property Address: Flat 204, Fictional Residency, Sector 10, New Delhi, Delhi
+Subject: Water tank cleaning and stairwell lighting
+Dear Residents,
+The water tanks and main stairwell lighting will be serviced
+during the week of 12 October 2026.
+Water will be turned off in each block at the times below.
+Block A - Monday, 12 October 2026: 09:00 to 13:00
+Block B - Tuesday, 13 October 2026: 09:00 to 13:00
+Block C - Wednesday, 14 October 2026: 10:00 to 15:00
+Please store enough water and keep stairwell doors clear.
+Questions may be sent to the association office.
+Issued by: Sam Specimen, Association Secretary
+This is a fictional document for software testing only.
+All names, references, and property details are invented.

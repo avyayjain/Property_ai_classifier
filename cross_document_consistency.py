@@ -13,6 +13,8 @@ This tool does not verify title, legal ownership, authenticity,
 registration validity, encumbrances, or legal safety.
 """
 
+from __future__ import annotations
+
 import argparse
 import json
 import re

@@ -1,0 +1,10 @@
+RESIDENTIAL SALE DEED - TEST COPY
+
+Seller name: Sana Nair
+Buyer name: Aarav Arora
+Premises: Flat 1436, Example Residency, Sector 18, New Delhi, Uttar Pradesh
+Property identifier: TEST-PROP-00003
+Sale consideration: INR 12,363,584
+Deed reference: SYN-DOC-000003
+Execution date: 18 May 2024
+Specimen statement: this fictional document is for software testing only. It does not record an actual property transaction.

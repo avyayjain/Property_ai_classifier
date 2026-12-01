@@ -1,0 +1,2 @@
+# Ensure packages.txt always uses LF line endings across all operating systems
+packages.txt text eol=lf

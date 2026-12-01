@@ -1,0 +1,10 @@
+SALE AND TRANSFER DEED
+
+Seller name: Reyansh Das
+Buyer name: Ananya Arora
+Premises: Flat 1316, Placeholder Towers, Test Colony, Noida, Uttar Pradesh
+Property identifier: TEST-PROP-00012
+Sale consideration: INR 3,107,020
+Deed reference: SYN-DOC-000012
+Execution date: 09 January 2026
+Specimen statement: this fictional document is for software testing only. It does not record an actual property transaction.

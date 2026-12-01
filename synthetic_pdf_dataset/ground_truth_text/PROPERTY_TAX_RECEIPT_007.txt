@@ -1,0 +1,16 @@
+PROPERTY DUES RECEIPT - TEST COPY
+
+Name of payer - Ananya Das
+Municipal assessment number - ASM-00019
+Premises - Flat 977, Placeholder Towers, Example Nagar, New Delhi, Haryana
+Property reference - TEST-PROP-00019
+Tax amount - INR 13,533
+Penalty amount - INR 750
+Amount received - Rs. 14,283
+Assessment period - 2022-23
+Receipt number - SYN-TAX-000019
+Status - PAID (fictional test value)
+This is a fictional receipt created for software testing. It is not proof of payment or ownership.
+
+SYNTHETIC TEST DOCUMENT — NOT OFFICIAL
+No legal effect. Invented names, references, addresses, dates and amounts.

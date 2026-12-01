@@ -1,0 +1,16 @@
+PROPERTY DUES RECEIPT - TEST COPY
+
+Owner / taxpayer: Aditi Mehta
+Assessment reference: ASM-00023
+Location of property: Flat 1574, Test Garden Homes, Sample Extension, New Delhi, Uttar Pradesh
+Property ID: TEST-PROP-00023
+Tax remitted: Rs. 24,637
+Additional charges: Rs. 250
+Total received: INR 24,887
+Period of assessment: 2026-27
+Payment reference: SYN-TAX-000023
+Payment record: specimen only
+This is a fictional receipt created for software testing. It is not proof of payment or ownership.
+
+SYNTHETIC TEST DOCUMENT — NOT OFFICIAL
+No legal effect. Invented names, references, addresses, dates and amounts.

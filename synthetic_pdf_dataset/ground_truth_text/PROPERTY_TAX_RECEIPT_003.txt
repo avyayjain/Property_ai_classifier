@@ -1,0 +1,18 @@
+SYNTHETIC DOCUMENT SERIES
+
+PROPERTY DUES RECEIPT - TEST COPY
+
+Taxpayer name: Meera Nair
+Assessment ID: ASM-00015
+Property address: Flat 342, Test Garden Homes, Test Colony, Faridabad, Delhi
+Property identifier: TEST-PROP-00015
+Property tax collected: Rs. 21,766
+Late payment charge: Rs. 250
+Total amount paid: INR 22,016
+Financial year: 2023-24
+Official receipt reference: SYN-TAX-000015
+Payment status: PAID (fictional test value)
+This is a fictional receipt created for software testing. It is not proof of payment or ownership.
+
+SYNTHETIC TEST DOCUMENT — NOT OFFICIAL
+No legal effect. Invented names, references, addresses, dates and amounts.

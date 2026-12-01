@@ -67,10 +67,9 @@ DATASET_CANDIDATES = [
 
 MAX_LENGTH = 512
 
-# Diagnostics are enabled for the next test.
-# The diagnostic prints document text to the terminal.
-# Set False before using private property documents.
-DEBUG_WINDOW_DIAGNOSTICS = True
+# Window diagnostics print document text to terminal.
+# Kept False by default for privacy with sensitive property documents.
+DEBUG_WINDOW_DIAGNOSTICS = False
 
 WINDOW_OVERLAP = 128
 
@@ -298,15 +297,23 @@ def load_v7_training_data() -> pd.DataFrame:
     return df.reset_index(drop=True)
 
 
+# Module-level model caches to avoid expensive repeated re-training/re-loading
+_BASELINE_CACHE: Pipeline | None = None
+_TRANSFORMER_CACHE: tuple | None = None
+
+
 # ============================================================
 # 4. LOAD TF-IDF BASELINE
 # ============================================================
 
-def load_baseline() -> Pipeline:
+def load_baseline(cached: bool = True) -> Pipeline:
     """
-    Train TF-IDF + Logistic Regression using only the v7 training
-    templates, including their available variants.
+    Train or return cached TF-IDF + Logistic Regression using only
+    the v7 training templates, including their available variants.
     """
+    global _BASELINE_CACHE
+    if cached and _BASELINE_CACHE is not None:
+        return _BASELINE_CACHE
 
     df = load_v7_training_data()
 
@@ -336,6 +343,8 @@ def load_baseline() -> Pipeline:
         df["label"].tolist(),
     )
 
+    if cached:
+        _BASELINE_CACHE = model
     return model
 
 
@@ -343,13 +352,16 @@ def load_baseline() -> Pipeline:
 # 5. LOAD V7 BERT-TINY MODEL
 # ============================================================
 
-def load_transformer():
+def load_transformer(cached: bool = True):
     """
-    Load the saved v7 augmented model and its matching tokenizer.
+    Load or return cached v7 augmented model and its matching tokenizer.
 
     Returns:
         tokenizer, model, device, label_mapping
     """
+    global _TRANSFORMER_CACHE
+    if cached and _TRANSFORMER_CACHE is not None:
+        return _TRANSFORMER_CACHE
 
     if not MODEL_DIR.exists():
         raise FileNotFoundError(
@@ -418,9 +430,10 @@ def load_transformer():
     print("BERT model directory:", MODEL_DIR.name)
     print("Loaded BERT label mapping:", label_mapping)
     print("Maximum input length:", MAX_LENGTH)
-    print("Device:", device)
-
-    return tokenizer, model, device, label_mapping
+    result = (tokenizer, model, device, label_mapping)
+    if cached:
+        _TRANSFORMER_CACHE = result
+    return result
 
 
 # ============================================================

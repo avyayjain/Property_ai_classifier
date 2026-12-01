@@ -1,0 +1,13 @@
+PROPERTY TAX RECEIPT
+
+Name of payer - Kabir Khanna
+Municipal assessment number - ASM-00016
+Premises - Flat 135, Sample Enclave, Illustration Road, Faridabad, Delhi
+Property reference - TEST-PROP-00016
+Tax amount - INR 34,993
+Penalty amount - INR 0
+Amount received - Rs. 34,993
+Assessment period - 2026-27
+Receipt number - SYN-TAX-000016
+Status - PAID (fictional test value)
+This is a fictional receipt created for software testing. It is not proof of payment or ownership.

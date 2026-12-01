@@ -1,0 +1,16 @@
+MUNICIPAL TAX PAYMENT ACKNOWLEDGEMENT
+
+Taxpayer name: Arjun Sharma
+Assessment ID: ASM-00021
+Property address: Flat 1125, Example Residency, Sector 18, Faridabad, Delhi
+Property identifier: TEST-PROP-00021
+Property tax collected: Rs. 56,686
+Late payment charge: Rs. 250
+Total amount paid: INR 56,936
+Financial year: 2024-25
+Official receipt reference: SYN-TAX-000021
+Payment status: PAID (fictional test value)
+This is a fictional receipt created for software testing. It is not proof of payment or ownership.
+
+SYNTHETIC TEST DOCUMENT — NOT OFFICIAL
+No legal effect. Invented names, references, addresses, dates and amounts.

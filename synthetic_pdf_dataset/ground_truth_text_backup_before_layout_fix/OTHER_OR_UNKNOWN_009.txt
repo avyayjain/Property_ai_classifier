@@ -1,0 +1,12 @@
+WATER SERVICE BILL
+
+Statement reference: SYN-UTIL-000045
+Customer name: Dev Nair
+Service address: Flat 650, Sample Enclave, Illustration Road, Gurugram, Haryana
+Account reference: ACC-00045
+Billing period: March 2026
+Amount due: INR 7,470
+Document purpose: utility billing information.
+Synthetic test document. Not issued by an authority, utility provider, property owner, or legal professional.
+
+No legal effect. Invented names, references, addresses, dates and amounts.

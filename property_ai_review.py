@@ -13,6 +13,8 @@ This software does not verify ownership, title, authenticity,
 registration validity, encumbrances, or legal safety.
 """
 
+from __future__ import annotations
+
 import json
 import re
 import sys

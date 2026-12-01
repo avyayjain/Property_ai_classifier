@@ -1,0 +1,13 @@
+PROPERTY TAX REMITTANCE RECORD
+
+Name of payer - Neil Verma
+Municipal assessment number - ASM-00022
+Premises - Flat 354, Mock Orchid Residency, Sample Extension, Noida, Uttar Pradesh
+Property reference - TEST-PROP-00022
+Tax amount - INR 18,339
+Penalty amount - INR 250
+Amount received - Rs. 18,589
+Assessment period - 2023-24
+Receipt number - SYN-TAX-000022
+Status - PAID (fictional test value)
+This is a fictional receipt created for software testing. It is not proof of payment or ownership.

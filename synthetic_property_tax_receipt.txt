@@ -1,0 +1,22 @@
+﻿SPECIMEN PROPERTY TAX RECEIPT
+FICTIONAL DOCUMENT FOR SOFTWARE TESTING ONLY
+
+Municipal Property Tax Department
+Receipt Number: TEST-TAX-2026-001
+Payment Date: 10 October 2026
+Assessment Year: 2026-2027
+
+Property ID: TEST-PROP-204
+Property Address: Flat 204, Fictional Residency, Sector 10, New Delhi, Delhi
+Owner Name: Meera Verma
+Property Category: Residential Flat
+
+Tax Amount: INR 12,500
+Late Payment Charge: INR 0
+Total Amount Paid: INR 12,500
+Payment Status: PAID
+Payment Reference: TEST-PAY-2026-001
+
+This fictional receipt is intended solely for software testing.
+All names, addresses, identifiers, and payment details are invented.
+END OF SPECIMEN

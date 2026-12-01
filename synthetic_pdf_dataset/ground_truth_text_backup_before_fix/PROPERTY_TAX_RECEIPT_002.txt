@@ -1,0 +1,13 @@
+PROPERTY TAX REMITTANCE RECORD
+
+Owner / taxpayer: Aarav Das
+Assessment reference: ASM-00014
+Location of property: Flat 231, Fictional Heights, Sector 18, Gurugram, Delhi
+Property ID: TEST-PROP-00014
+Tax remitted: Rs. 13,496
+Additional charges: Rs. 500
+Total received: INR 13,996
+Period of assessment: 2023-24
+Payment reference: SYN-TAX-000014
+Payment record: specimen only
+This is a fictional receipt created for software testing. It is not proof of payment or ownership.

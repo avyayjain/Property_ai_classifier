@@ -1,0 +1,12 @@
+PROPERTY REGISTRATION SEARCH REPORT
+
+Application by - Reyansh Bansal
+Premises searched - Flat 301, Sample Enclave, Demo Park, New Delhi, Uttar Pradesh
+Property ID - TEST-PROP-00025
+Search number - SYN-EC-000025
+Period examined - 01/01/2017 to 31/12/2022
+Result shown in test fixture: sample search returned no listed entries.
+This fictional search report does not establish the actual legal status of any property and is not an official certificate.
+
+SYNTHETIC TEST DOCUMENT — NOT OFFICIAL
+No legal effect. Invented names, references, addresses, dates and amounts.

@@ -1,0 +1,10 @@
+PROPERTY VALUATION REPORT
+
+Report reference: SYN-VAL-000046
+Property inspected: Flat 1581, Fictional Heights, Sector 18, New Delhi, Haryana
+Property ID: TEST-PROP-00046
+Prepared for: Dev Patel
+Illustrative estimated market value: INR 8,426,062
+Method: fictional comparable-property estimate.
+This is not a title document or proof of ownership.
+Synthetic test document. Not issued by an authority, utility provider, property owner, or legal professional.

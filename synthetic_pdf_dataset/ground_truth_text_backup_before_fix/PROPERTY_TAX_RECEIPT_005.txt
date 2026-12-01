@@ -1,0 +1,13 @@
+MUNICIPAL TAX PAYMENT ACKNOWLEDGEMENT
+
+Owner / taxpayer: Tara Patel
+Assessment reference: ASM-00017
+Location of property: Flat 1261, Placeholder Towers, Sector 18, Gurugram, Uttar Pradesh
+Property ID: TEST-PROP-00017
+Tax remitted: Rs. 24,779
+Additional charges: Rs. 0
+Total received: INR 24,779
+Period of assessment: 2025-26
+Payment reference: SYN-TAX-000017
+Payment record: specimen only
+This is a fictional receipt created for software testing. It is not proof of payment or ownership.

@@ -1,0 +1,10 @@
+PROPERTY CONVEYANCE RECORD
+
+Seller name: Ishan Rao
+Buyer name: Arjun Verma
+Premises: Flat 1180, Demo Apartments, Demo Park, Noida, Haryana
+Property identifier: TEST-PROP-00006
+Sale consideration: INR 11,176,675
+Deed reference: SYN-DOC-000006
+Execution date: 12 November 2022
+Specimen statement: this fictional document is for software testing only. It does not record an actual property transaction.

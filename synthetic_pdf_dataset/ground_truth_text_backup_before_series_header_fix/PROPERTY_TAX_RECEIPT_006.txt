@@ -1,0 +1,16 @@
+PROPERTY TAX REMITTANCE RECORD
+
+Taxpayer name: Rohan Kapoor
+Assessment ID: ASM-00018
+Property address: Flat 581, Illustration Vihar, Demo Park, Faridabad, Uttar Pradesh
+Property identifier: TEST-PROP-00018
+Property tax collected: Rs. 51,645
+Late payment charge: Rs. 750
+Total amount paid: INR 52,395
+Financial year: 2024-25
+Official receipt reference: SYN-TAX-000018
+Payment status: PAID (fictional test value)
+This is a fictional receipt created for software testing. It is not proof of payment or ownership.
+
+SYNTHETIC TEST DOCUMENT — NOT OFFICIAL
+No legal effect. Invented names, references, addresses, dates and amounts.

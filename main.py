@@ -17,6 +17,9 @@ from PIL import Image
 
 import predict_document as classifier
 import property_ai_review as review
+import document_ingestion
+import document_pipeline
+from document_bundle import compare_document_bundle
 
 
 # ---------------------------------------------------------------------
@@ -149,60 +152,7 @@ def detect_manual_or_guide(page_texts: list[str]) -> bool:
 
 def extract_pdf_pages(pdf_bytes: bytes) -> list[dict[str, Any]]:
     """Read text from every PDF page; OCR pages with little/no embedded text."""
-    result: list[dict[str, Any]] = []
-    document = pymupdf.open(stream=pdf_bytes, filetype="pdf")
-    try:
-        for page_index, pdf_page in enumerate(document, start=1):
-            embedded_text = (pdf_page.get_text("text") or "").strip()
-            if len(embedded_text.split()) >= 8:
-                result.append(
-                    {
-                        "page_number": page_index,
-                        "text": embedded_text,
-                        "extraction_method": "pdf_text_layer",
-                    }
-                )
-                continue
-
-            try:
-                pixmap = pdf_page.get_pixmap(matrix=pymupdf.Matrix(2.0, 2.0), alpha=False)
-                image_bytes = pixmap.tobytes("png")
-                image = Image.open(io.BytesIO(image_bytes)).convert("RGB")
-                ocr_text = (pytesseract.image_to_string(image, lang="eng", config="--psm 3") or "").strip()
-                method = "tesseract_ocr"
-                if len(ocr_text.split()) < len(embedded_text.split()):
-                    # Retain a small existing text layer if OCR produced even less text.
-                    text = embedded_text or ocr_text
-                    method = "pdf_text_layer" if embedded_text else "tesseract_ocr"
-                else:
-                    text = ocr_text or embedded_text
-                    if not ocr_text and embedded_text:
-                        method = "pdf_text_layer"
-                result.append(
-                    {
-                        "page_number": page_index,
-                        "text": text,
-                        "extraction_method": method,
-                    }
-                )
-            except pytesseract.TesseractNotFoundError as exc:
-                if embedded_text:
-                    result.append(
-                        {
-                            "page_number": page_index,
-                            "text": embedded_text,
-                            "extraction_method": "pdf_text_layer",
-                        }
-                    )
-                else:
-                    raise RuntimeError(
-                        "Tesseract was not found. Install Tesseract OCR or set "
-                        "the TESSERACT_CMD environment variable to the full path "
-                        "of tesseract.exe."
-                    ) from exc
-    finally:
-        document.close()
-    return result
+    return document_ingestion.extract_pdf_pages(pdf_bytes)
 
 
 def get_value(data: dict, key: str, default: Any = "") -> Any:
@@ -292,286 +242,32 @@ def apply_document_safeguards(
     return report
 
 
+@st.cache_resource(show_spinner="Loading classification models...")
+def load_cached_models():
+    """Load baseline and transformer models once across Streamlit reruns."""
+    baseline = classifier.load_baseline()
+    transformer_bundle = classifier.load_transformer()
+    return baseline, transformer_bundle
+
+
 def build_report(uploaded_name: str, pdf_bytes: bytes) -> dict[str, Any]:
     """Classify pages and extract review-only candidate values."""
-    pdf_pages = extract_pdf_pages(pdf_bytes)
-    readable_pages = [p for p in pdf_pages if str(p.get("text", "")).strip()]
-    if not readable_pages:
-        raise ValueError(
-            "No readable text was found in this PDF. Check that it is not blank, "
-            "password-protected, or a damaged file, and verify Tesseract OCR."
-        )
-
-    # Load the two existing project models using the project's own API.
-    baseline_model = classifier.load_baseline()
-    tokenizer, transformer_model, device, label_mapping = classifier.load_transformer()
-
-    page_results: list[dict[str, Any]] = []
-    general_candidates: list[dict[str, Any]] = []
-    sale_deed_candidates: list[dict[str, Any]] = []
-    sale_deed_pages: list[int] = []
-
-    for page_data in readable_pages:
-        page_number = int(page_data.get("page_number", len(page_results) + 1))
-        page_text = str(page_data.get("text", "") or "")
-
-        prediction = classifier.classify_page(
-            page_text,
-            baseline_model,
-            tokenizer,
-            transformer_model,
-            device,
-            label_mapping,
-        )
-
-        baseline_label = review.get_baseline_label(prediction)
-        baseline_score = review.get_baseline_score(prediction)
-        bert_label = review.get_bert_label(prediction)
-        bert_score = review.get_bert_score(prediction)
-        classifier_status = review.get_classifier_status(prediction)
-        explanation = review.explain_page_prediction(
-            baseline_label,
-            bert_label,
-            classifier_status,
-        )
-
-        general_page_candidates = review.extract_candidates_from_page(page_text, page_number)
-        general_candidates.extend(general_page_candidates)
-
-        sale_deed_attempted = baseline_label == "sale_deed" or bert_label == "sale_deed"
-        specialised_page_candidates: list[dict[str, Any]] = []
-        if sale_deed_attempted:
-            sale_deed_pages.append(page_number)
-            specialised_page_candidates = review.extract_sale_deed_candidates_from_page(
-                page_text,
-                page_number,
-            )
-            sale_deed_candidates.extend(specialised_page_candidates)
-
-        page_results.append(
-            {
-                "page_number": page_number,
-                "extraction_method": page_data.get("extraction_method", "unknown"),
-                "word_count": len(page_text.split()),
-                "prediction": prediction,
-                "baseline_label": baseline_label,
-                "baseline_score": baseline_score,
-                "bert_label": bert_label,
-                "bert_score": bert_score,
-                "models_agree": baseline_label == bert_label,
-                "classifier_status": classifier_status,
-                "page_explanation": explanation,
-                "candidate_fields": general_page_candidates,
-                "sale_deed_extraction_attempted": sale_deed_attempted,
-                "sale_deed_candidate_fields": specialised_page_candidates,
-                "text": page_text,
-            }
-        )
-
-    decision = review.classify_document_type(page_results)
-    full_texts = [str(page.get("text", "") or "") for page in pdf_pages]
-    manual_detected = detect_manual_or_guide(full_texts)
-    template_detected, template_markers = detect_document_template(full_texts)
-    synthetic_detected, synthetic_markers = detect_synthetic_document(full_texts)
-
-    report: dict[str, Any] = {
-        "source_file": uploaded_name,
-        "document_sha256": hashlib.sha256(pdf_bytes).hexdigest(),
-        "document_status": decision.get("document_status", "unknown_or_needs_review"),
-        "document_level_safeguard": "none",
-        "reason": decision.get("reason", "Review required."),
-        "agreed_document_type": decision.get("agreed_document_type"),
-        "agreed_type_candidates": decision.get("agreed_type_candidates", []),
-        "suggestions_passing_review_rules": decision.get("suggestions_passing_review_rules", []),
-        "acceptance_rules_passed": bool(decision.get("acceptance_rules_passed", False)),
-        "general_candidate_fields": general_candidates,
-        "sale_deed_extraction_attempted": bool(sale_deed_pages),
-        "sale_deed_pages": sale_deed_pages,
-        "sale_deed_candidate_fields": sale_deed_candidates,
-        "pages": page_results,
-        "limitations": list(getattr(review, "LIMITATIONS", [])),
-    }
-
-    return apply_document_safeguards(
-        report,
-        manual_detected=manual_detected,
-        template_detected=template_detected,
-        template_markers=template_markers,
-        synthetic_detected=synthetic_detected,
-        synthetic_markers=synthetic_markers,
+    baseline_model, (tokenizer, transformer_model, device, label_mapping) = load_cached_models()
+    pipeline = document_pipeline.DocumentReviewPipeline(
+        baseline_loader=lambda: baseline_model,
+        transformer_loader=lambda: (tokenizer, transformer_model, device, label_mapping),
     )
+    return pipeline.process_pdf(uploaded_name, pdf_bytes)
 
 
 def consolidate_candidates(report: dict[str, Any]) -> list[dict[str, Any]]:
     """Combine identical field/value/page candidates from both extractors."""
-    grouped: dict[tuple[int, str, str], dict[str, Any]] = {}
-    sources = [
-        ("general_candidate_fields", "general_context_regex"),
-        ("sale_deed_candidate_fields", "sale_deed_extractor.py"),
-    ]
-
-    for list_name, source_name in sources:
-        candidates = report.get(list_name, []) or []
-        for candidate in candidates:
-            field = str(candidate.get("field", "unknown_field"))
-            value = str(candidate.get("candidate_value", "") or "").strip()
-            page_number = int(candidate.get("page_number", 0) or 0)
-            if not value:
-                continue
-
-            key = (page_number, field.casefold(), value.casefold())
-            row = grouped.get(key)
-            if row is None:
-                row = {
-                    "candidate_id": hashlib.sha1("|".join(map(str, key)).encode("utf-8")).hexdigest()[:12],
-                    "field": field,
-                    "candidate_value": value,
-                    "page_number": page_number,
-                    "sources": [],
-                    "methods": [],
-                    "evidence": [],
-                    "extractor_notes": [],
-                }
-                grouped[key] = row
-            row["sources"].append(list_name)
-            row["methods"].append(str(candidate.get("method", source_name) or source_name))
-            evidence = str(candidate.get("evidence", "") or "").strip()
-            note = str(candidate.get("review_note", "") or "").strip()
-            if evidence:
-                row["evidence"].append(evidence)
-            if note:
-                row["extractor_notes"].append(note)
-
-    rows = list(grouped.values())
-    rows.sort(key=lambda row: (row["page_number"], row["field"], row["candidate_value"].casefold()))
-    for row in rows:
-        row["sources"] = unique_join(row["sources"])
-        row["methods"] = unique_join(row["methods"])
-        row["evidence"] = unique_join(row["evidence"], separator="\n---\n")
-        row["extractor_notes"] = unique_join(row["extractor_notes"])
-    return rows
+    return document_pipeline.consolidate_candidates(report)
 
 
 def create_review_csv(rows: list[dict[str, Any]]) -> str:
     """Convert human-review decisions to CSV text."""
-    if not rows:
-        return ""
-    buffer = io.StringIO(newline="")
-    fieldnames = [
-        "source_file",
-        "document_sha256",
-        "candidate_id",
-        "page_number",
-        "field",
-        "original_candidate_value",
-        "review_status",
-        "corrected_value",
-        "reviewer_note",
-        "sources",
-        "methods",
-        "evidence",
-        "reviewed_at_utc",
-    ]
-    writer = csv.DictWriter(buffer, fieldnames=fieldnames, extrasaction="ignore")
-    writer.writeheader()
-    writer.writerows(rows)
-    return buffer.getvalue()
-
-
-
-def _normalise_comparison_value(value: str) -> str:
-    """Normalize spacing and punctuation for cautious string comparisons."""
-    return re.sub(r"[^a-z0-9]+", "", str(value or "").casefold())
-
-
-def compare_document_bundle(document_reports: list[dict[str, Any]]) -> list[dict[str, str]]:
-    """Flag possible inconsistencies across extracted candidate values.
-
-    Each input is {"source_file": name, "report": report_dict}. This is a
-    screening aid only: values are candidates and all flags require human review.
-    """
-    field_groups = {
-        "property_address": {
-            "property_address_candidate", "property_address", "premises_candidate",
-        },
-        "property_identifier": {
-            "property_identifier_candidate", "property_identifier",
-        },
-        "assessment_identifier": {
-            "assessment_identifier_candidate", "assessment_identifier",
-        },
-        "seller_name": {"seller_name_candidate", "seller_name"},
-        "buyer_name": {"buyer_name_candidate", "buyer_name"},
-        "execution_date": {"execution_date_candidate", "execution_date"},
-        "sale_consideration": {"sale_consideration_candidate", "sale_consideration"},
-        "tax_amount": {"tax_amount_candidate", "tax_amount"},
-        "additional_charges": {"additional_charges_candidate", "additional_charges"},
-        "total_paid": {"total_paid_candidate", "total_paid"},
-        "owner_or_taxpayer_name": {
-            "owner_or_taxpayer_name_candidate", "owner_or_taxpayer_name",
-            "taxpayer_name_candidate", "taxpayer_name", "payer_name_candidate",
-            "owner_taxpayer_name_candidate", "owner_taxpayer_name", "payer_name",
-        },
-    }
-    field_to_group = {
-        field.casefold(): group
-        for group, names in field_groups.items()
-        for field in names
-    }
-    grouped: dict[str, dict[str, list[str]]] = {}
-
-    for item in document_reports:
-        source_file = str(item.get("source_file", "unnamed_document.pdf"))
-        report = item.get("report", {}) or {}
-        candidates = []
-        for key in ("general_candidate_fields", "sale_deed_candidate_fields"):
-            candidates.extend(report.get(key, []) or [])
-
-        # Support reports where candidates may only appear on page-level arrays.
-        if not candidates:
-            for page in report.get("pages", []) or []:
-                candidates.extend(page.get("candidate_fields", []) or [])
-                candidates.extend(page.get("sale_deed_candidate_fields", []) or [])
-
-        for candidate in candidates:
-            field = str(candidate.get("field", "")).casefold()
-            group = field_to_group.get(field)
-            value = str(candidate.get("candidate_value", "") or "").strip()
-            if not group or not value:
-                continue
-            per_doc = grouped.setdefault(group, {}).setdefault(source_file, [])
-            if value not in per_doc:
-                per_doc.append(value)
-
-    rows: list[dict[str, str]] = []
-    for group, by_document in grouped.items():
-        if len(by_document) < 2:
-            continue
-        all_normalised = {
-            _normalise_comparison_value(value)
-            for values in by_document.values()
-            for value in values
-            if _normalise_comparison_value(value)
-        }
-        if len(all_normalised) <= 1 and all(len(values) <= 1 for values in by_document.values()):
-            status = "candidate_values_match"
-            note = "The extracted candidate strings match after basic punctuation/spacing normalization. Verify source evidence."
-        else:
-            status = "potential_discrepancy"
-            note = "Candidate values differ across documents or within a document. Check the original pages; this is not a legal conclusion."
-        rows.append({
-            "check": group,
-            "status": status,
-            "documents": " | ".join(sorted(by_document)),
-            "candidate_values": " | ".join(
-                f"{name}: {' / '.join(values)}"
-                for name, values in sorted(by_document.items())
-            ),
-            "review_note": note,
-        })
-
-    rows.sort(key=lambda row: (row["status"] != "potential_discrepancy", row["check"]))
-    return rows
+    return document_pipeline.create_review_csv(rows)
 
 
 def run_app():
@@ -607,9 +303,14 @@ def run_app():
     if not uploaded_files:
         st.info("Upload one or more PDFs to start the review.")
         st.stop()
+        return
+
+    tab_labels = [f"{index + 1}. {safe_filename(file.name)}" for index, file in enumerate(uploaded_files)]
+    if not tab_labels:
+        return
 
     bundle_reports: list[dict[str, Any]] = []
-    tabs = st.tabs([f"{index + 1}. {safe_filename(file.name)}" for index, file in enumerate(uploaded_files)])
+    tabs = st.tabs(tab_labels)
 
     for file_index, (uploaded_file, tab) in enumerate(zip(uploaded_files, tabs), start=1):
         with tab:
@@ -817,4 +518,10 @@ def run_app():
 
 
 if __name__ == "__main__":
-    run_app()
+    import sys
+    from streamlit.runtime import exists as streamlit_runtime_exists
+    if streamlit_runtime_exists():
+        run_app()
+    else:
+        from streamlit.web import cli as stcli
+        sys.exit(stcli.main(["run", str(Path(__file__).resolve())] + sys.argv[1:]))

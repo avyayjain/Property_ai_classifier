@@ -1,0 +1,16 @@
+MUNICIPAL TAX PAYMENT ACKNOWLEDGEMENT
+
+Name of payer - Diya Sharma
+Municipal assessment number - ASM-00013
+Premises - Flat 874, Demo Apartments, Illustration Road, Noida, Uttar Pradesh
+Property reference - TEST-PROP-00013
+Tax amount - INR 25,066
+Penalty amount - INR 500
+Amount received - Rs. 25,566
+Assessment period - 2025-26
+Receipt number - SYN-TAX-000013
+Status - PAID (fictional test value)
+This is a fictional receipt created for software testing. It is not proof of payment or ownership.
+
+SYNTHETIC TEST DOCUMENT — NOT OFFICIAL
+No legal effect. Invented names, references, addresses, dates and amounts.

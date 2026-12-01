@@ -1,0 +1,12 @@
+SEARCH RECORD FOR REGISTERED DEALINGS
+
+Application by - Mira Khanna
+Premises searched - Flat 701, Demo Apartments, Illustration Road, Noida, Haryana
+Property ID - TEST-PROP-00034
+Search number - SYN-EC-000034
+Period examined - 01/01/2018 to 31/12/2024
+Result shown in test fixture: sample search returned no listed entries.
+This fictional search report does not establish the actual legal status of any property and is not an official certificate.
+
+SYNTHETIC TEST DOCUMENT — NOT OFFICIAL
+No legal effect. Invented names, references, addresses, dates and amounts.

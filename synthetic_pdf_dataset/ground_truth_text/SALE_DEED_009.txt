@@ -1,0 +1,15 @@
+SYNTHETIC DOCUMENT SERIES
+
+DEED OF SALE - SPECIMEN
+
+Seller name: Sana Khanna
+Buyer name: Rohan Rao
+Premises: Flat 218, Sample Enclave, Test Colony, Gurugram, Haryana
+Property identifier: TEST-PROP-00009
+Sale consideration: INR 10,219,182
+Deed reference: SYN-DOC-000009
+Execution date: 21 May 2023
+Specimen statement: this fictional document is for software testing only. It does not record an actual property transaction.
+
+SYNTHETIC TEST DOCUMENT — NOT OFFICIAL
+No legal effect. Invented names, references, addresses, dates and amounts.

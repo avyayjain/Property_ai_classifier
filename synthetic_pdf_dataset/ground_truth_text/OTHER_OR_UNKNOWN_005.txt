@@ -1,0 +1,13 @@
+ELECTRICITY CONSUMPTION SUMMARY
+
+Statement reference: SYN-UTIL-000041
+Customer name: Aarav Sharma
+Service address: Flat 237, Mock Orchid Residency, Demo Park, New Delhi, Uttar Pradesh
+Account reference: ACC-00041
+Billing period: March 2026
+Amount due: INR 5,459
+Document purpose: utility billing information.
+Synthetic test document. Not issued by an authority, utility provider, property owner, or legal professional.
+
+SYNTHETIC TEST DOCUMENT — NOT OFFICIAL
+No legal effect. Invented names, references, addresses, dates and amounts.

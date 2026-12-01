@@ -1,0 +1,10 @@
+DEED OF SALE - SPECIMEN
+
+Transferor: Diya Khanna
+Transferee: Karan Bansal
+Property location: Flat 1219, Illustration Vihar, Sector 12, Faridabad, Haryana
+Property ID: TEST-PROP-00001
+Agreed purchase price: Rs. 2,502,163
+Instrument reference: SYN-DOC-000001
+Execution date: 08 January 2022
+Specimen statement: this fictional document is for software testing only. It does not record an actual property transaction.
