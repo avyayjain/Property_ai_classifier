@@ -1,0 +1,38 @@
+
+SPECIMEN SALE DEED
+FOR SOFTWARE TESTING ONLY — NOT A LEGAL DOCUMENT
+
+1. DATE OF EXECUTION
+Date of Execution: 15 September 2026
+
+2. SELLER DETAILS
+Seller Name: Aarav Sharma
+Seller Address: 12 Example Road, New Delhi, Delhi
+Seller Identification: TEST-ID-SELLER-001
+
+3. BUYER DETAILS
+Buyer Name: Meera Verma
+Buyer Address: 8 Sample Lane, New Delhi, Delhi
+Buyer Identification: TEST-ID-BUYER-002
+
+4. PROPERTY DETAILS
+Property Address: Flat 204, Fictional Residency, Sector 10, New Delhi, Delhi
+Property ID: TEST-PROP-204
+Property Type: Residential Flat
+Floor Area: 1000 square feet
+
+5. SALE CONSIDERATION
+Sale Consideration Amount: INR 75,00,000
+Amount in Words: Rupees Seventy Five Lakh Only
+
+6. REGISTRATION DETAILS
+Registration Number: TEST-REG-2026-001
+Registration Date: 16 September 2026
+Registration Office: Fictional Sub-Registrar Office, New Delhi
+
+7. DECLARATION
+The names, addresses, amounts, identifiers and registration details
+in this document are fictional and intended only for testing
+a software-based property-document extraction pipeline.
+
+END OF SPECIMEN
