@@ -1,160 +1,209 @@
-# Property AI — Property Document Screening Assistant
+# Property AI — Document Screening Assistant
 
-Property AI is a Python-based document-screening prototype designed to process residential property documents, extract candidate information, classify document types, and flag potential inconsistencies across multiple documents.
+**Property AI** is an AI-assisted document screening prototype designed to help reviewers inspect residential property document bundles in India (initial target: Delhi). It processes document bundles—such as Sale Deeds, Property Tax Receipts, and Encumbrance Certificates—extracts candidate information, flags cross-document discrepancies, and presents findings for human verification.
 
-The initial target market is Delhi, India.
+> [!IMPORTANT]
+> **Property AI is a screening aid, NOT a legal verification system.**
+> - It does NOT establish title, legal ownership, authenticity, registration validity, or encumbrance freedom.
+> - Extracted fields are strictly **candidates**, never verified facts.
+> - Flagged discrepancies across documents are cues for human inspectors, never automated legal conclusions.
 
-**Important:** Property AI is a screening assistant, not a legal verification system. It does not establish property ownership, document authenticity, title validity, registration validity, or the absence of encumbrances.
+---
 
-## Features
+## ⚡ Quickstart (Zero-Configuration Setup)
 
-- **PDF text extraction:** Extracts embedded text using PyMuPDF.
-- **OCR fallback:** Uses Tesseract OCR for scanned documents when configured.
-- **Document classification:** Uses a TF-IDF baseline and a fine-tuned BERT-Tiny classifier.
-- **Candidate-field extraction:** Identifies potentially relevant information in property documents.
-- **Cross-document comparison:** Flags possible inconsistencies in extracted candidate values.
-- **Human review:** Supports review of uncertain predictions and potential discrepancies.
-- **Exports:** Supports JSON and CSV outputs.
-- **Testing:** Includes automated tests for document processing, comparisons, and safety safeguards.
+Choose the setup method that best fits your workflow:
 
-Feature availability depends on the current implementation and its configured dependencies.
+### Option 1: Instant Run with Astral `uv` (Recommended — 1 Command)
 
-## Technology Stack
+If you have [`uv`](https://astral.sh/uv) installed, you can launch the app instantly without manually creating virtual environments or managing dependencies:
 
-- Python 3.10
-- Streamlit
-- PyMuPDF
-- Tesseract OCR
-- scikit-learn
-- Hugging Face Transformers
-- PyTorch
-- pytest
+```bash
+uv run streamlit run main.py
+```
+*`uv` automatically resolves dependencies from `pyproject.toml`, sets up the environment, and launches the web app in your browser.*
 
+---
 
-This is the intended core structure. Additional modules, model assets, training scripts, and tests may exist in the repository.
+### Option 2: One-Click Launch Scripts
 
-## Prerequisites
+Clone the repository and run the automated launcher:
 
-- Windows 10 or Windows 11 for local development.
-- Python 3.10.
-- Git, if you intend to use GitHub.
-- Tesseract OCR installed and accessible when scanned-document OCR is required.
-- The dependencies and model assets required by the current implementation.
+- **Windows**: Double-click `run.bat` or run:
+  ```cmd
+  .\run.bat
+  ```
+- **macOS / Linux**:
+  ```bash
+  chmod +x run.sh
+  ./run.sh
+  ```
+*These scripts automatically detect `uv` or Python, create `.venv`, install required packages, and start Streamlit.*
 
-Create a virtual environment if one does not already exist:
+---
 
+### Option 3: Traditional `pip` + `venv` Setup
+
+If you prefer standard Python virtual environments:
+
+#### Windows (PowerShell)
 ```powershell
+# 1. Create and activate virtual environment
 python -m venv .venv
-```
-
-Activate it:
-
-```powershell
 .\.venv\Scripts\Activate.ps1
-```
 
-Install Python dependencies:
-
-```powershell
-python -m pip install --upgrade pip
+# 2. Install dependencies
 pip install -r requirements.txt
+
+# 3. Launch Streamlit
+streamlit run main.py
 ```
 
-Check the Python and package versions if installation fails:
+#### macOS / Linux
+```bash
+# 1. Create and activate virtual environment
+python3 -m venv .venv
+source .venv/bin/activate
 
+# 2. Install dependencies
+pip install -r requirements.txt
+
+# 3. Launch Streamlit
+streamlit run main.py
+```
+
+---
+
+## 🔍 Optional: Tesseract OCR Setup
+
+Property AI extracts digital PDF text layers directly using PyMuPDF **without needing Tesseract**. Tesseract OCR is only required as a fallback when processing scanned, image-only pages.
+
+If you need OCR for scanned PDFs:
+- **Windows**: Download the installer from [UB-Mannheim/tesseract](https://github.com/UB-Mannheim/tesseract/wiki) or install via Winget:
+  ```powershell
+  winget install UB-Mannheim.TesseractOCR
+  ```
+- **macOS**:
+  ```bash
+  brew install tesseract
+  ```
+- **Ubuntu / Debian**:
+  ```bash
+  sudo apt-get install tesseract-ocr
+  ```
+
+*If Tesseract is installed in a non-standard location on Windows, configure the path with:*
 ```powershell
-python --version
-python -m pip check
+$env:TESSERACT_CMD = "C:\Path\To\Tesseract-OCR\tesseract.exe"
 ```
 
-### Configure Tesseract OCR
+---
 
-Install Tesseract OCR separately if required. Confirm that Windows can locate it:
+## 🧪 Running the Test Suite
 
+The repository includes a comprehensive regression and validation test suite (**67 automated tests**):
+
+With `uv`:
+```bash
+uv run pytest
+```
+
+With standard virtual environment activated:
+```bash
+pytest
+```
+
+To run focused modules:
 ```powershell
-tesseract --version
+pytest test_modular_architecture.py    # Test decoupled architecture & dependency injection
+pytest test_document_bundle.py         # Test 6 cross-document consistency rules
+pytest test_document_safeguards.py     # Test template & manual detection safeguards
+pytest test_property_ai_extraction.py  # Test candidate extraction patterns
+pytest test_synthetic_ocr_robustness.py# Test OCR degradation robustness
 ```
 
-If the command is not recognized, add the Tesseract installation directory to your PATH or configure the executable path in the application.
+---
 
-OCR availability and language support depend on the local installation.
+## 🏗️ 5-Layer Modular Architecture
 
-## Run the Application
+Property AI follows a loosely coupled, layered design where each stage can be inspected, tested, or swapped independently:
 
-From the project root, with the virtual environment activated:
+```mermaid
+flowchart TD
+    subgraph L1["Layer 1: Presentation & UI"]
+        UI["main.py (Streamlit Web Interface)"]
+    end
 
-```powershell
-python -m streamlit run main.py
+    subgraph L2["Layer 2: Ingestion & Text Extraction"]
+        Ingest["document_ingestion.py (PyMuPDF + Tesseract Fallback)"]
+    end
+
+    subgraph L3["Layer 3: Document Classification"]
+        Classifier["predict_document.py (TF-IDF & BERT-Tiny Dual Classifier)"]
+    end
+
+    subgraph L4["Layer 4: Extraction & Safeguards"]
+        Pipeline["document_pipeline.py (Pipeline Orchestrator)"]
+        Extractors["property_ai_review.py & sale_deed_extractor.py"]
+        Safeguards["document_safeguards.py (Manuals / Templates / Synthetics)"]
+    end
+
+    subgraph L5["Layer 5: Bundle Consistency Audit"]
+        Bundle["document_bundle.py (Cross-Doc Bundle Comparison)"]
+        Consistency["cross_document_consistency.py (Report Comparison)"]
+    end
+
+    UI --> Pipeline
+    Pipeline --> Ingest
+    Pipeline --> Classifier
+    Pipeline --> Extractors
+    Pipeline --> Safeguards
+    UI --> Bundle
 ```
 
-Open the local URL printed by Streamlit in your terminal.
+### Core Non-Negotiable Rules
+1. **Human-in-the-Loop Safeguard**: Automated findings are candidate review cues, never legal determinations.
+2. **Model Disagreement as Signal**: When dual classifiers (TF-IDF baseline vs. fine-tuned BERT-Tiny) disagree on document type, the document is marked `needs_review` with agreed type `Unresolved`. Never pick higher confidence.
+3. **No Field Conflation**: Field types are never compared across semantic boundaries (e.g. Property Identifier vs. Municipal Tax Assessment ID).
 
-Use synthetic or otherwise authorized test documents while validating the application.
+---
 
-## Run Tests
+## 📁 Repository Structure
 
-Run the focused document-bundle tests:
-
-```powershell
-python -m pytest .\test_document_bundle.py -v
+```text
+Property_ai_classifier/
+├── main.py                     # Streamlit web application & review UI
+├── document_pipeline.py        # Decoupled pipeline orchestrator (CLI/UI agnostic)
+├── document_ingestion.py       # PyMuPDF text layer & Tesseract OCR fallback
+├── document_safeguards.py      # Safeguards for manuals, templates, & synthetics
+├── document_bundle.py          # Cross-document consistency & bundle audits
+├── property_ai_review.py       # Candidate field extraction & rule engine
+├── sale_deed_extractor.py      # Specialist regex extractor for conveyance deeds
+├── predict_document.py         # Dual-model classifier interface
+├── pyproject.toml              # Modern Python project configuration (PEP 621 / uv)
+├── requirements.txt            # Python dependencies
+├── packages.txt                # Streamlit Cloud system dependencies (LF line endings)
+├── run.bat                     # One-click launcher for Windows
+├── run.sh                      # One-click launcher for Linux/macOS
+├── pytest.ini                  # Pytest configuration
+├── test_*.py                   # Automated test suite (67 tests)
+└── archive/                    # Archived historical diagnostics & legacy data (gitignored)
 ```
 
-Run the full test suite:
+---
 
-```powershell
-python -m pytest -q
-```
+## 📖 System Documentation
 
-Review any failures before deployment. Do not assume that previous test results still apply after code changes.
+Detailed architectural and design specifications are provided in the repository:
+- **[ARCHITECTURE.md](ARCHITECTURE.md)**: 5-layer decoupled design, Mermaid flows, and TRL 3–4 assessment.
+- **[SPEC.md](SPEC.md)**: System functional requirements (FR1–FR7) and data schemas.
+- **[PLAN.md](PLAN.md)**: Project implementation roadmap and future scope demarcation.
+- **[AGENTS.md](AGENTS.md)**: Autonomous agent roles, operational guardrails, and protocols.
+- **[SKILL.md](SKILL.md)**: Operational developer skills and runbooks.
+- **[GEMINI.md](GEMINI.md)**: Core AI system guidelines and engineering principles.
 
-## Model Evaluation
+---
 
-The project has previously been evaluated using synthetic documents. Historical results were reported at approximately 98.68% for precision, recall, and F1 in a particular evaluation.
+## ⚖️ Disclaimer
 
-These results are preliminary and must not be interpreted as real-world property-document accuracy. Synthetic data may be easier to classify than genuine documents and may not represent real-world variation.
-
-A rigorous evaluation should include:
-
-- A clearly defined training, validation, and test split.
-- Comparison against a TF-IDF baseline.
-- Precision, recall, macro-F1, and a confusion matrix.
-- Error analysis for OCR, classification, and field extraction.
-- Independent ground-truth annotations for genuine documents before making real-world performance claims.
-
-## Limitations and Safety
-
-- OCR errors may propagate into downstream classification and extraction.
-- Extracted candidate fields may be incomplete, incorrect, or ambiguous.
-- Similarity-based comparison may flag legitimate variations or miss meaningful discrepancies.
-- A flagged discrepancy is a reason for human review, not proof of fraud.
-- Synthetic evaluation does not establish generalization to real property documents.
-- The prototype does not replace a qualified property lawyer, official land records, or professional due diligence.
-
-Before processing real customer documents, implement appropriate privacy controls, secure storage, access restrictions, and data-retention policies.
-
-## GitHub and Deployment
-
-Before publishing the repository:
-
-1. Verify `.gitignore` excludes `.venv/`, caches, secrets, temporary files, and private documents.
-2. Audit model assets and confirm which files are needed for inference.
-3. Verify `requirements.txt` and any required system packages.
-4. Test the application in a fresh environment.
-5. Test OCR, classification, document comparison, and exports.
-6. Deploy a synthetic-data demo only after checking hosting compatibility, model download requirements, memory limits, and startup time.
-
-Streamlit Community Cloud is a potential hosting option, subject to its current resource limits and the application's dependencies.
-
-## Future Work
-
-- Evaluate on independently annotated, authorized real-world documents.
-- Improve OCR robustness and extraction accuracy.
-- Assess model calibration and uncertainty handling.
-- Improve normalization of property identifiers, addresses, and dates.
-- Add secure document handling and configurable retention policies.
-- Document deployment reproducibility and model versions.
-- Conduct systematic error analysis and compare alternative classifiers.
-
-## Disclaimer
-
-Property AI is an experimental document-screening prototype for research and educational purposes. It does not provide legal advice or certify property ownership, title, authenticity, registration, or encumbrance status.
+Property AI is an experimental document-screening prototype developed for research and educational purposes. It does not provide legal advice and does not certify property ownership, title authenticity, registration validity, or encumbrance-free status. Always conduct independent verification with qualified legal counsel and authorized registrar records.

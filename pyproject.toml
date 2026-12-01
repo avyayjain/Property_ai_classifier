@@ -1,0 +1,25 @@
+[project]
+name = "property-ai-classifier"
+version = "0.1.0"
+description = "AI-assisted screening prototype for residential property document bundles in India"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "streamlit>=1.30.0",
+    "pymupdf>=1.23.0",
+    "pytesseract>=0.3.10",
+    "pillow>=10.0.0",
+    "scikit-learn>=1.3.0",
+    "torch>=2.0.0",
+    "transformers>=4.35.0",
+    "safetensors>=0.4.0",
+    "numpy>=1.24.0",
+    "pandas>=2.0.0",
+    "joblib>=1.3.0",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=8.0.0",
+]
+
