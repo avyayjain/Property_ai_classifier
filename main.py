@@ -15,11 +15,11 @@ import pytesseract
 import streamlit as st
 from PIL import Image
 
-import predict_document as classifier
-import property_ai_review as review
-import document_ingestion
-import document_pipeline
-from document_bundle import compare_document_bundle
+from property_ai.bundle.document_bundle import compare_document_bundle
+from property_ai.classification import predict_document as classifier
+from property_ai.extraction import property_ai_review as review
+from property_ai.ingestion import document_ingestion
+from property_ai.pipeline import document_pipeline
 
 
 # ---------------------------------------------------------------------

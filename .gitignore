@@ -45,6 +45,7 @@ synthetic_property_documents_v5.csv
 synthetic_property_documents_v6.csv
 synthetic_property_documents_v7.csv
 synthetic_property_documents_v7_long.csv
+data/*.csv
 
 # Local OS files
 .DS_Store

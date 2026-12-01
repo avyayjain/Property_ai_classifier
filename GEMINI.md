@@ -32,20 +32,37 @@
 
 ```text
 Property_ai_classifier/
-├── main.py                     # Streamlit web application & review UI
-├── document_bundle.py          # Cross-document comparison & bundle consistency
-├── property_ai_review.py       # Candidate field extraction & rule engine
-├── sale_deed_extractor.py      # Specialised regex & pattern extractor for sale deeds
-├── predict_document.py         # Dual classifier interface (TF-IDF & BERT-Tiny)
-├── ocr_pipeline.py             # OCR fallback & text extraction orchestration
-├── test_document_bundle.py     # Bundle comparison unit tests (6 standard test cases)
-├── test_document_safeguards.py # Document-level safeguard regression tests
-├── test_pdf_pipeline_smoke.py  # PDF ingestion smoke tests
-├── test_property_ai_extraction.py # Candidate field extraction tests
-├── test_synthetic_ocr_robustness.py # Tesseract degradation evaluation
-├── packages.txt                # Streamlit Cloud system dependencies (tesseract-ocr)
-├── requirements.txt            # Python dependencies
-└── pytest.ini                  # Pytest test discovery configuration
+├── main.py                                         # Streamlit web application & review UI
+├── property_ai/                                    # Core modular application package
+│   ├── paths.py                                    # Centralized repo/model/data/output paths
+│   ├── ingestion/document_ingestion.py             # PyMuPDF text layer & Tesseract OCR fallback
+│   ├── classification/predict_document.py          # Dual classifier interface (TF-IDF & BERT-Tiny)
+│   ├── extraction/property_ai_review.py            # Candidate field extraction & rule engine
+│   ├── extraction/sale_deed_extractor.py           # Specialised regex & pattern extractor for sale deeds
+│   ├── safeguards/document_safeguards.py           # Document-level safeguard engine
+│   ├── pipeline/document_pipeline.py               # Pipeline orchestrator & CSV/candidate helpers
+│   └── bundle/                                     # Cross-document comparison & consistency audit
+│       ├── document_bundle.py
+│       └── cross_document_consistency.py
+├── scripts/                                        # Standalone CLI OCR & reference utilities
+│   ├── ocr_pipeline.py
+│   ├── extract_document_text.py
+│   ├── download_property_document_samples.py
+│   ├── test_sample_document_extraction.py
+│   └── test_synthetic_extraction_smoke.py
+├── tests/                                          # Automated pytest / unittest suite (67 tests)
+│   ├── test_cross_document_consistency.py
+│   ├── test_document_bundle.py
+│   ├── test_document_safeguards.py
+│   ├── test_modular_architecture.py
+│   ├── test_pdf_pipeline_smoke.py
+│   ├── test_property_ai_extraction.py
+│   └── test_synthetic_ocr_robustness.py
+├── data/                                           # Synthetic sample docs & v7 training dataset
+├── docs/                                           # Architecture, spec, plan, demo & tech docs
+├── packages.txt                                    # Streamlit Cloud system dependencies (tesseract-ocr)
+├── requirements.txt                                # Python dependencies
+└── pytest.ini                                      # Pytest test discovery configuration
 ```
 
 ---
@@ -67,7 +84,7 @@ Always run pytest using the project virtual environment:
 ```powershell
 & ".\.venv\Scripts\python.exe" -m pytest
 ```
-All 62 tests across bundle comparison, document safeguards, candidate extraction, and OCR robustness should pass.
+All 67 tests across bundle comparison, document safeguards, candidate extraction, and OCR robustness should pass.
 
 ### 3. Launching Streamlit UI
 ```powershell
@@ -86,5 +103,5 @@ On Debian/Ubuntu or Streamlit Community Cloud, `packages.txt` provides `tesserac
 ## Guidance for Code Modifications
 
 - **Preserve Documentation Integrity**: Maintain existing docstrings, boundary checks, and conservative limitations.
-- **Maintain Decoupling**: Keep bundle comparison logic in [document_bundle.py](file:///C:/Users/avyay/Documents/code%20folder/Property_ai_classifier/document_bundle.py) and extraction logic in [property_ai_review.py](file:///C:/Users/avyay/Documents/code%20folder/Property_ai_classifier/property_ai_review.py); do not duplicate core logic into [main.py](file:///C:/Users/avyay/Documents/code%20folder/Property_ai_classifier/main.py).
+- **Maintain Decoupling**: Keep bundle comparison logic in [document_bundle.py](file:///C:/Users/avyay/Documents/code%20folder/Property_ai_classifier/property_ai/bundle/document_bundle.py) and extraction logic in [property_ai_review.py](file:///C:/Users/avyay/Documents/code%20folder/Property_ai_classifier/property_ai/extraction/property_ai_review.py); do not duplicate core logic into [main.py](file:///C:/Users/avyay/Documents/code%20folder/Property_ai_classifier/main.py).
 - **Type Annotations**: Always include `from __future__ import annotations` in Python modules to support clean type hints across Python 3.9 and 3.10+.

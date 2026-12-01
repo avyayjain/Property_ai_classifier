@@ -2,7 +2,7 @@
 name = "property-ai-classifier"
 version = "0.1.0"
 description = "AI-assisted screening prototype for residential property document bundles in India"
-readme = "README.md"
+readme = "Readme.md"
 requires-python = ">=3.9"
 dependencies = [
     "streamlit>=1.30.0",

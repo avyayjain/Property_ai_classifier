@@ -53,7 +53,7 @@ flowchart TD
 
 ### Extractor Agent
 - **Role**: Extract candidate fields from text using contextual regex and keyword boundaries.
-- **Modules**: [sale_deed_extractor.py](file:///C:/Users/avyay/Documents/code%20folder/Property_ai_classifier/sale_deed_extractor.py), [property_ai_review.py](file:///C:/Users/avyay/Documents/code%20folder/Property_ai_classifier/property_ai_review.py).
+- **Modules**: [sale_deed_extractor.py](file:///C:/Users/avyay/Documents/code%20folder/Property_ai_classifier/property_ai/extraction/sale_deed_extractor.py), [property_ai_review.py](file:///C:/Users/avyay/Documents/code%20folder/Property_ai_classifier/property_ai/extraction/property_ai_review.py).
 - **Extracted Fields**:
   - Property addresses / premises descriptions
   - Property identifiers / plot numbers
@@ -65,7 +65,7 @@ flowchart TD
 
 ### Bundle Auditor Agent
 - **Role**: Execute cross-document consistency checks on a multi-document bundle.
-- **Module**: [document_bundle.py](file:///C:/Users/avyay/Documents/code%20folder/Property_ai_classifier/document_bundle.py).
+- **Module**: [document_bundle.py](file:///C:/Users/avyay/Documents/code%20folder/Property_ai_classifier/property_ai/bundle/document_bundle.py).
 - **Rules**:
   - Field grouping: Group synonyms into canonical semantic fields (`property_address`, `property_identifier`, `assessment_identifier`, `seller_name`, `buyer_name`, `execution_date`, `sale_consideration`, `tax_amount`, `owner_or_taxpayer_name`).
   - Strict isolation: `assessment_identifier` and `property_identifier` belong to disjoint groups.
@@ -82,13 +82,13 @@ flowchart TD
 ### QA & Test Agent
 - **Role**: Continuous verification of code changes against test suites.
 - **Execution Command**: `& ".\.venv\Scripts\python.exe" -m pytest`
-- **Criteria**: 100% test passing across the 62 unit and integration tests.
+- **Criteria**: 100% test passing across the 67 unit and integration tests.
 
 ---
 
 ## 3. Communication & File Modification Protocols
 
 When an agent proposes or applies changes to the repository:
-1. **Never break existing test assertions**: Check `test_document_bundle.py`, `test_document_safeguards.py`, and `test_property_ai_extraction.py`.
-2. **Preserve modularity**: Do not inline business logic into [main.py](file:///C:/Users/avyay/Documents/code%20folder/Property_ai_classifier/main.py). All comparison rules belong in [document_bundle.py](file:///C:/Users/avyay/Documents/code%20folder/Property_ai_classifier/document_bundle.py).
+1. **Never break existing test assertions**: Check `tests/test_document_bundle.py`, `tests/test_document_safeguards.py`, and `tests/test_property_ai_extraction.py`.
+2. **Preserve modularity**: Do not inline business logic into [main.py](file:///C:/Users/avyay/Documents/code%20folder/Property_ai_classifier/main.py). All comparison rules belong in [document_bundle.py](file:///C:/Users/avyay/Documents/code%20folder/Property_ai_classifier/property_ai/bundle/document_bundle.py).
 3. **Check deployment compatibility**: Ensure `packages.txt` remains valid UTF-8 without BOM and uses LF line endings.
